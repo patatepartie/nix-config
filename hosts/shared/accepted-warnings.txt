@@ -8,3 +8,9 @@ Nixpkgs 26.05 will be the last release to support x86_64-darwin
 
 # Harmless Ruby noise from the nix-built brew; see agents/instructions/troubleshooting.md.
 callcc is obsolete
+
+# Always true here: nix-homebrew owns the prefix by design.
+Your Homebrew installation is managed by Nix
+
+# A cask upgraded while its app is open; the new version is installed anyway and takes effect on the app's next launch.
+did not quit. Enable Automation access
