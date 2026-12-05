@@ -44,6 +44,7 @@ in
     pkgs.fd
     pkgs.ffmpeg
     pkgs.fzf
+    (import ./git-nth.nix { inherit pkgs; })
     pkgs.google-cloud-sdk
     pkgs.herdr
     pkgs.inetutils
@@ -278,6 +279,7 @@ in
       du = "dust";
       top = "btop";
       hd = "herdr --session main";
+      gsn = "git nth";
     };
 
     history.share = false;

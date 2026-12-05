@@ -1,0 +1,168 @@
+== A
+base: master (guessed), change with: git nth --base <branch>
+1  f1
+2  f2
+2 commits
+== B1
+base: master (guessed), change with: git nth --base <branch>
+1  f1
+2 [merge]  merge1
+3  f2
+4  f3
+4 commits
+== B2
+base: master (guessed), change with: git nth --base <branch>
+1  f1
+2 [merge]  merge1
+3  f2
+4 [merge]  merge2
+5  f3
+5 commits
+== C0
+base: feat1 (guessed), change with: git nth --base <branch>
+1  g1
+2  g2
+2 commits
+== C1
+base: feat1 (guessed), change with: git nth --base <branch>
+1  g1
+2  g2
+2 commits
+== C2
+base: feat1 (guessed), change with: git nth --base <branch>
+1  g1
+2  g2
+3 [merge]  mergeF1
+4  g3
+4 commits
+== C3
+base: feat1 (guessed), change with: git nth --base <branch>
+1  g1
+2  g2
+3 [merge]  mergeF1
+4  g3
+4 commits
+== D1
+base: master (guessed), change with: git nth --base <branch>
+1  f1
+2  f2
+2 commits
+== D2
+base: master (guessed), change with: git nth --base <branch>
+1  f1
+2  f2
+2 commits
+== E1
+base: master (guessed), change with: git nth --base <branch>
+1  f1
+2  f2
+3  f3
+3 commits
+== E2
+base: master (guessed), change with: git nth --base <branch>
+1  f1
+2  f2
+3  f3
+3 commits
+== G1
+base: master (default), change with: git nth --base <branch>
+no commits since master
+== G3
+base: feat1 (reflog), change with: git nth --base <branch>
+no commits since feat1
+== I
+base: main (guessed), change with: git nth --base <branch>
+1  f1
+2  f2
+2 commits
+== J1
+base: master (guessed), change with: git nth --base <branch>
+1  f1
+2 [merge]  mergeT
+3  f2
+3 commits
+== saved base, then forget
+base: master (saved), change with: git nth --base <branch>
+1  a1
+2  g1
+3  g2
+3 commits
+master
+base: master (saved), change with: git nth --base <branch>
+1  a1
+2  g1
+3  g2
+3 commits
+base: feat1 (guessed), change with: git nth --base <branch>
+1  g1
+2  g2
+2 commits
+no saved base
+base: feat1 (guessed), change with: git nth --base <branch>
+1  g1
+2  g2
+2 commits
+== saved base survives a rename
+master
+base: master (saved), change with: git nth --base <branch>
+1  a1
+2  g1
+3  g2
+3 commits
+== base that is not a commit
+git nth: 'nonsense' is not a commit
+exit 1
+== out of range and bad numbers
+git nth: no commit 3: there are 2 commits since master (guessed)
+exit 1
+git nth: commit numbers start at 1
+Usage: git nth [--base <branch>] [--forget-base]
+       git nth [--base <branch>] N [git-show args...]
+
+Lists the commits of the current branch, oldest first and numbered from 1,
+or runs git show on commit N. Merge commits are counted and marked.
+The base is the branch the commits are counted from; it is detected,
+or set with --base, which saves it in branch.<name>.nthBase.
+
+  --base <ref>    use <ref> as the base and save it for this branch
+  --forget-base   drop the saved base
+  -h, --help      show this help
+exit 2
+git nth: 'abc' is not a commit number
+Usage: git nth [--base <branch>] [--forget-base]
+       git nth [--base <branch>] N [git-show args...]
+
+Lists the commits of the current branch, oldest first and numbered from 1,
+or runs git show on commit N. Merge commits are counted and marked.
+The base is the branch the commits are counted from; it is detected,
+or set with --base, which saves it in branch.<name>.nthBase.
+
+  --base <ref>    use <ref> as the base and save it for this branch
+  --forget-base   drop the saved base
+  -h, --help      show this help
+exit 2
+git nth: '-1' is not a commit number
+Usage: git nth [--base <branch>] [--forget-base]
+       git nth [--base <branch>] N [git-show args...]
+
+Lists the commits of the current branch, oldest first and numbered from 1,
+or runs git show on commit N. Merge commits are counted and marked.
+The base is the branch the commits are counted from; it is detected,
+or set with --base, which saves it in branch.<name>.nthBase.
+
+  --base <ref>    use <ref> as the base and save it for this branch
+  --forget-base   drop the saved base
+  -h, --help      show this help
+exit 2
+== show arguments
+f2
+
+ f_f2 | 1 +
+ 1 file changed, 1 insertion(+)
+f1
+f2
+== detached HEAD
+base: master (guessed), change with: git nth --base <branch>
+1  f1
+2  f2
+2 commits

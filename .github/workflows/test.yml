@@ -12,4 +12,4 @@ jobs:
 
       - uses: cachix/install-nix-action@v31
 
-      - run: nix --extra-experimental-features "nix-command flakes" build --no-link -L .#checks.x86_64-linux.unknown-warnings
+      - run: nix --extra-experimental-features "nix-command flakes" build --no-link -L .#checks.x86_64-linux.unknown-warnings .#checks.x86_64-linux.git-nth

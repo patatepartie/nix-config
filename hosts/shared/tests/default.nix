@@ -3,6 +3,7 @@
 let
   unknownWarnings = import ../unknown-warnings.nix { inherit pkgs; };
   fixtures = ./unknown-warnings;
+  gitNth = import ../../2023-macbook-pro/git-nth.nix { inherit pkgs; };
 in
 {
   unknown-warnings = pkgs.runCommand "unknown-warnings-test" { } ''
@@ -14,4 +15,16 @@ in
 
     touch $out
   '';
+
+  git-nth = pkgs.runCommand "git-nth-test"
+    {
+      nativeBuildInputs = [ pkgs.git gitNth ];
+    }
+    ''
+      actual=$PWD/actual.txt
+      . ${./git-nth/run.sh} > "$actual"
+      diff -u ${./git-nth/expected.txt} "$actual"
+
+      touch $out
+    '';
 }
