@@ -184,7 +184,7 @@ Other forms of the same failure: `undefined local variable or method 'configure_
 
 There is no version contract to catch this: `homebrew-core` declares no minimum brew version, so the only symptom is a parse failure. (`compatibility_version` exists in brew but concerns dependency-upgrade minimisation, not DSL gating — it is not relevant here.)
 
-**There is no `brew-src` override in `flake.nix` any more, and re-adding one is how this failure comes back.** It was removed on 2026-10-03: `nix-homebrew` now tracks a brew new enough for the DSL features `homebrew-core` uses, so following its own `brew-src` is both current and matched to the `bin/brew` wrapper it generates. An override pins brew *behind* the wrapper, which is what breaks activation outright — see "`key not found: \"HOMEBREW_ORIGINAL_BREW_FILE\"`" below.
+**Check `flake.nix` for a `brew-src` override first; its comment says what it works around and when to drop it.** Without one, brew follows `nix-homebrew`'s own `brew-src`, which matches the `bin/brew` wrapper it generates. An override that is not dropped once `nix-homebrew` catches up ends up pinning brew *behind* the wrapper, which is what breaks activation outright — see "`key not found: \"HOMEBREW_ORIGINAL_BREW_FILE\"`" below.
 
 So reach for an override only if a formula genuinely fails to parse under the brew `nix-homebrew` ships, and then only forward, never back. The first thing to check is whether `nix-homebrew` has already moved:
 
