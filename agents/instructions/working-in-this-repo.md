@@ -28,7 +28,7 @@ Read the relevant section below before answering or running commands. The repo's
 | auto-update cask upgrade fails, "a terminal is required to read the password", google-drive, "Installing GarageBand has failed", a mas app | `agents/instructions/troubleshooting.md` — needs one interactive `just switch`; a mas app is being updated, not reinstalled |
 | MacBook auto-update failed after `No process to signal.`, eval-cache "is busy" | `agents/instructions/troubleshooting.md` — overlapped with a manual `just switch`; nothing to repair |
 | auto-update fails with "Truncated tar archive", `unable to download` warning | `agents/instructions/troubleshooting.md` — flaky network; re-run `just switch`, record the recurrence |
-| unexpected "Upgrade flake" commit after rescheduling the lock update | `agents/instructions/troubleshooting.md` — a persistent timer firing an overdue run; nothing to repair |
+| changing a home-server timer's schedule, unexpected "Upgrade flake" commit or reboot after a switch | `agents/instructions/troubleshooting.md` — a persistent timer fires an overdue run; warn the user before the switch |
 | server suspended / unreachable, GNOME session killed by update | `agents/instructions/troubleshooting.md`                        |
 | `cash22.local` / `transmission.local` unreachable in the browser, `ERR_ADDRESS_UNREACHABLE`, SSH/RDP still fine | `agents/instructions/troubleshooting.md` — Chrome updated under a running browser; restart Chrome, not the server |
 | trash won't empty, greyed-out Empty Trash, GNOME odd after an update | `agents/instructions/troubleshooting.md` — session outlives ~35 restarted user services |

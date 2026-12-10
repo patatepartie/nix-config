@@ -297,15 +297,20 @@ error: cannot read file from tarball: Truncated tar archive detected while readi
 
 **Seen** on MBP2023 on 2026-11-08: the run started at 07:39 and failed an hour later, so a download stalled for most of the run. If this recurs, the stall is the thing to investigate, and a single retry of the switch on a network error is the candidate fix.
 
-## An unscheduled "Upgrade flake" commit right after rescheduling the lock update (home-server)
+## Rescheduling a home-server update timer fires it during the switch
 
 **Symptom.** A switch that changes the `OnCalendar` of `nix-flake-update.timer` (`hosts/home-server/flake-update.nix`) also starts `nix-flake-update.service`: the switch output lists it under "the following new units were started", and an "Upgrade flake" commit lands on `main` minutes later, outside the daily schedule.
+Changing the `OnCalendar` of `nix-auto-update.timer` (`hosts/home-server/auto-update.nix`) does the same with the weekly auto-update, so the server rebuilds from `main` and reboots right after the switch.
 
-**Cause.** The timer is `Persistent = true`, so systemd keeps its last trigger time and computes the next one from it when it reloads the unit. If the new time of day has already passed since that last trigger, it is overdue and fires during activation. The journal shows the service starting before the switch restarts the timer itself.
+**Cause.** Both timers are `Persistent = true`, so systemd keeps the last trigger time and computes the next one from it when it reloads the unit. If the new time has already passed since that last trigger, the timer is overdue and fires during activation. The journal shows the service starting before the switch restarts the timer itself.
 
-**Resolution.** Nothing to repair: the run is a normal lock update. Pull before editing, since your checkout is now behind `main`. The timer is back on its schedule afterwards; `systemctl list-timers nix-flake-update` shows the next run.
+**Resolution.** Nothing to repair: each run is a normal scheduled one. Pull before editing, since your checkout is now behind `main`. The timers are back on their schedule afterwards; `systemctl list-timers nix-flake-update nix-auto-update` shows the next runs.
+
+**Before switching a later auto-update time**, tell the user the server will rebuild and reboot during the switch.
+Leaving the change to the next weekly auto-update does not avoid an extra run: that run installs the new timer, which then fires again at the new time the same day.
 
 **Seen** on 2026-10-20, when the lock update moved later in the morning and the switch ran after the new time had passed.
+Seen again on 2026-12-10, when both timers moved later and the user's `just switch` fired both, rebooting the server.
 
 ## Home server unreachable after an auto-update; desktop session gone
 
