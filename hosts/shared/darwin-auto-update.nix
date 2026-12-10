@@ -123,7 +123,8 @@ in
   launchd.daemons.nix-auto-update = {
     serviceConfig = {
       ProgramArguments = [ "${autoUpdateLauncher}" ];
-      StartCalendarInterval = [{ Hour = 7; Minute = 30; }];
+      # After the user's weekday morning workout, when a cask upgrade quitting Chrome or raising windows interrupts nothing.
+      StartCalendarInterval = [{ Hour = 7; Minute = 50; }];
       StandardOutPath = logFile;
       StandardErrorPath = logFile;
     };

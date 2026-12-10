@@ -3,10 +3,10 @@ let greedy = name: { inherit name; greedy = true; };
 in {
   homebrew.casks = [
     (greedy "anki")
-    (greedy "balenaetcher")
     (greedy "circleci-public/circleci/circleci@next")
     (greedy "claude-code")
     (greedy "deepl")
+    (greedy "etcher")
     (greedy "ghostty")
     (greedy "gnucash")
     (greedy "google-drive")

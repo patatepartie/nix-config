@@ -105,7 +105,7 @@ in
     timerConfig = {
       # Anchored to Asia/Tokyo: a UTC-anchored weekday at this time would fire
       # on the following local day.
-      OnCalendar = "Wed *-*-* 07:30:00 Asia/Tokyo";
+      OnCalendar = "Wed *-*-* 07:50:00 Asia/Tokyo";
       Persistent = true;
     };
   };

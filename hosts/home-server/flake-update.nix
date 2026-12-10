@@ -92,7 +92,7 @@ in
     timerConfig = {
       # Just ahead of the rebuilds in hosts/shared/darwin-auto-update.nix and ./auto-update.nix, so they apply today's lock.
       # As late as that allows, because Homebrew's daily cask bumps mostly merge between 07:00 and 07:20 Tokyo time.
-      OnCalendar = "*-*-* 07:25:00 Asia/Tokyo";
+      OnCalendar = "*-*-* 07:45:00 Asia/Tokyo";
       Persistent = true;
     };
   };
