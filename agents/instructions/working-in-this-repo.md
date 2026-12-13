@@ -16,7 +16,7 @@ Read the relevant section below before answering or running commands. The repo's
 | gascity beads backup, `dolt push`, the JSONL archive, a Claude session gascity started | "gascity" (below) → "Beads and backup", "No order starts a Claude session" |
 | gascity CPU usage, stale scheduled orders, `bd` version skew | `agents/instructions/troubleshooting.md` — fixed in gascity 1.5.0; onset is delayed |
 | gascity supervisor not restarting after an upgrade, "can run in the background" for `gc`, `OS_REASON_CODESIGNING` | `agents/instructions/troubleshooting.md` — `launchctl bootout` + `bootstrap`, not `kickstart` |
-| gascity city won't start, `does not have column`, pending schema migrations | `agents/instructions/troubleshooting.md` — `gc bd migrate schema`, back up first |
+| gascity city won't start or beads unreadable after an update, `does not have column`, `schema version mismatch`, pending schema migrations | `agents/instructions/troubleshooting.md` — stop city and supervisor, back up, `gc bd migrate schema` |
 | gascity sessions time out at start, `claude: not found`, a tool missing in a non-interactive zsh | `agents/instructions/troubleshooting.md` — `/etc/zshenv` resets `PATH`; Homebrew is on `environment.systemPath` |
 | herdr high CPU, herdr server CPU time                        | `agents/instructions/troubleshooting.md` — expected, scales with live panes |
 | `just switch` / bundler error, formula unreadable, DSL keyword | `agents/instructions/troubleshooting.md` — bump the pin, never remove it |
