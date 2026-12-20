@@ -13,8 +13,8 @@ They are exposed as the flake's `checks` output, so `nix flake check` runs them 
 It does not gate anything: it runs after the push, and the hosts pull `main` on their schedule whatever its result.
 So run `just test` before pushing a change to a script that has a test.
 
-Only the warning filter (`unknown-warnings.nix`) has a test.
-To add a case, extend the fixtures under `hosts/shared/tests/unknown-warnings/`.
+Two auto-update scripts have a test: the warning filter (`unknown-warnings.nix`) and the outdated gascity check (`outdated-gascity.nix`).
+To add a case, extend the files in the script's folder under `hosts/shared/tests/`.
 To test another script, add an attribute in `hosts/shared/tests/default.nix`, and its name to the `test` recipe in the `justfile` and to the workflow.
 
 The rest of a script (the fetch, the rebuild, the Telegram send) has no unit test and can only be exercised by a real run, as below.

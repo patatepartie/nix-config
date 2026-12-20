@@ -16,7 +16,7 @@ build:
 
 # Run the unit tests in hosts/shared/tests
 test:
-    nix build --no-link -L .#checks.{{ arch() }}-{{ if os() == "macos" { "darwin" } else { "linux" } }}.unknown-warnings .#checks.{{ arch() }}-{{ if os() == "macos" { "darwin" } else { "linux" } }}.git-nth
+    nix build --no-link -L .#checks.{{ arch() }}-{{ if os() == "macos" { "darwin" } else { "linux" } }}.unknown-warnings .#checks.{{ arch() }}-{{ if os() == "macos" { "darwin" } else { "linux" } }}.git-nth .#checks.{{ arch() }}-{{ if os() == "macos" { "darwin" } else { "linux" } }}.outdated-gascity
 
 # Update flake inputs and apply configuration
 upgrade: update switch

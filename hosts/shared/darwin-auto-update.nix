@@ -12,6 +12,7 @@ let
   switchLog = "${stateDir}/switch-output.log";
 
   functions = import ./auto-update-functions.nix { inherit pkgs envFile checkoutPath; };
+  outdatedGascity = import ./outdated-gascity.nix { inherit pkgs; };
 
   updateRunner = pkgs.writeShellScript "nix-auto-update-runner" ''
     set -euo pipefail
@@ -21,6 +22,15 @@ let
     RUN_ID="$1"
 
     ${functions}
+    report_outdated_gascity() {
+      local outdated
+      outdated=$(${outdatedGascity} /opt/homebrew) || log "Outdated gascity check failed"
+      if [ -n "$outdated" ]; then
+        log "gascity needs a restart: $outdated"
+        notify "gascity on $HOSTNAME still runs an old version; restart the city when no repo is using bd:"$'\n'"$outdated"
+      fi
+    }
+
     trap 'rm -f ${markerFile}; notify_failure "unexpected error on line $LINENO"' ERR
 
     if [ -f ${markerFile} ]; then
@@ -58,6 +68,7 @@ let
     switch_status=0
     darwin-rebuild switch --flake ${checkoutPath} 2>&1 | tee ${switchLog} || switch_status=$?
     report_warnings ${switchLog}
+    report_outdated_gascity
 
     if [ "$switch_status" -ne 0 ]; then
       rm -f ${markerFile}
