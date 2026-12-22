@@ -15,6 +15,7 @@ Read the relevant section below before answering or running commands. The repo's
 | gascity / `gc`                                              | "gascity" (below)                                                  |
 | gascity beads backup, `dolt push`, the JSONL archive, a Claude session gascity started | "gascity" (below) → "Beads and backup", "No order starts a Claude session" |
 | gascity CPU usage, stale scheduled orders, `bd` version skew | `agents/instructions/troubleshooting.md` — fixed in gascity 1.5.0; onset is delayed |
+| Telegram "gascity … still runs an old version", a stale Dolt server or supervisor | `agents/instructions/troubleshooting.md` — `dolt:` line: `gc stop` + `gc start`; `gascity:` line: `bootout` + `bootstrap` |
 | gascity supervisor not restarting after an upgrade, "can run in the background" for `gc`, `OS_REASON_CODESIGNING` | `agents/instructions/troubleshooting.md` — `launchctl bootout` + `bootstrap`, not `kickstart` |
 | gascity city won't start or beads unreadable after an update, `does not have column`, `schema version mismatch`, pending schema migrations | `agents/instructions/troubleshooting.md` — stop city and supervisor, back up, `gc bd migrate schema` |
 | gascity sessions time out at start, `claude: not found`, a tool missing in a non-interactive zsh | `agents/instructions/troubleshooting.md` — `/etc/zshenv` resets `PATH`; Homebrew is on `environment.systemPath` |

@@ -534,6 +534,21 @@ If the symptom ever returns on v1.5.0 or later, the gate is no longer the explan
 
 **A running city costs CPU even when idle, and that is not this bug.** With no `native_store_unavailable` in the log, `dolt sql-server` still averages roughly a third of a core, in bursts up to 200%, and `gc supervisor run` a few percent more. That is the scheduled orders: every one leaves an order-tracking bead (about 9,000 a day, kept 7 days), and `jsonl-export` dumps the whole store and pushes it on the order's cooldown (`gc order list`). Measure it as CPU time over minutes (`ps -o time=` twice), not one `top` sample. The user's choice so far is to `gc stop ~/Tech/pata-city` when not working in the city, rather than tune the orders.
 
+## Telegram: "gascity … still runs an old version"
+
+**Symptom.** After a MacBook auto-update, Telegram reports `gascity on <host> still runs an old version; restart the city when no repo is using bd:`, followed by one line per stale process: `gascity: X running, Y installed` for the supervisor, `dolt: X running, Y installed` for the city's Dolt server. The check is `hosts/shared/outdated-gascity.nix`.
+
+**Cause.** Activation upgraded the formula, and `brew cleanup` deleted the old Cellar directory, but the long-running process still holds the old binary. Dolt usually arrives as a dependency of `beads`, so the auto-update log shows `Upgrading beads` and only a `Removing: /opt/homebrew/Cellar/dolt/<old>` line for Dolt.
+
+**Fix, by line.**
+- `dolt:` only: `gc stop ~/Tech/pata-city`, then `gc start ~/Tech/pata-city`. The supervisor stays up and needs nothing.
+- `gascity:`: the supervisor needs `bootout` + `bootstrap`, see the next section.
+- If `beads` was upgraded in the same run, check `gc doctor`'s `beads-schema-migration` first; a failure there means the migration procedure under "gascity city will not start after a bd upgrade".
+
+**Verify against the running process, not `gc doctor`.** Its `dolt-version` check reports the installed CLI, so it shows the new version while the old server is still serving. Read the binary path with `lsof -a -p <pid> -d txt -Fn` (pids from `pgrep -fl "dolt sql-server|gc supervisor run"`, both outside the sandbox), and the supervisor's version from `/health`.
+
+**Seen** on MBP2023 on 2026-12-22, `dolt` only, after a beads upgrade; the stop and start fixed it.
+
 ## gascity supervisor will not restart after a gascity upgrade
 
 **Symptom.** Homebrew has upgraded gascity (through `just switch` or the daily auto-update), and macOS shows a "can run in the background" notification for `gc`. The supervisor keeps running the old binary, because nothing restarts it: the launch agent `~/Library/LaunchAgents/com.gascity.supervisor.plist` was installed by `gc supervisor` itself, not by `brew services` or nix-darwin, so activation does not know it exists. `launchctl kickstart -k gui/501/com.gascity.supervisor` kills the old process, but the new one never comes up. `launchctl print gui/501/com.gascity.supervisor` shows `last exit reason = OS_REASON_CODESIGNING`, `job state = spawn failed`, and `needs LWCR update` in its properties.
