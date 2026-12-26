@@ -48,6 +48,7 @@ nix-darwin.lib.darwinSystem {
       home-manager.extraSpecialArgs = {
         inherit username;
         pkgs-azure = inputs.nixpkgs-azure.legacyPackages.aarch64-darwin;
+        pkgs-herdr = inputs.nixpkgs-herdr.legacyPackages.aarch64-darwin;
       };
     }
   ];

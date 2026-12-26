@@ -1,4 +1,4 @@
-{ username, config, lib, pkgs, pkgs-azure, ... }:
+{ username, config, lib, pkgs, pkgs-azure, pkgs-herdr, ... }:
 let
 in
 {
@@ -46,7 +46,7 @@ in
     pkgs.fzf
     (import ./git-nth.nix { inherit pkgs; })
     pkgs.google-cloud-sdk
-    pkgs.herdr
+    pkgs-herdr.herdr
     pkgs.inetutils
     pkgs.jq
     pkgs.just
@@ -250,7 +250,7 @@ in
     settings = {
       theme = "Catppuccin Mocha";
       desktop-notifications = true;
-      initial-command = "${pkgs.herdr}/bin/herdr --session main";
+      initial-command = "${pkgs-herdr.herdr}/bin/herdr --session main";
       quit-after-last-window-closed = true;
       window-save-state = "always";
       keybind = "option+backspace=text:\\x1b\\x7f";

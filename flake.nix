@@ -31,6 +31,11 @@
     # comes from the binary cache. Drop once https://github.com/NixOS/nixpkgs/issues/575989 is fixed.
     nixpkgs-azure.url = "github:nixos/nixpkgs/fe13242281a67641c0102cdb1087f0ebe586c7df";
 
+    # WORKAROUND: zig 0.16.0, which herdr builds with, fails to compile on aarch64-darwin
+    # (-Wincompatible-pointer-types in zig2.c), so herdr is not in the binary cache. Pinned to
+    # the last revision the 2023 MBP applied. Drop once herdr on nixpkgs-unstable is cached for aarch64-darwin.
+    nixpkgs-herdr.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     # brew 7.0.15 (nix-homebrew's own pin) fails every post-install step, because it creates $HOMEBREW_PREFIX/libexec as the user in nix-homebrew's root-owned prefix (Homebrew/brew#24685).
     # Drop once nix-homebrew's brew-src is at least 7.0.16.
