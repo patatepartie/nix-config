@@ -98,7 +98,7 @@ To make it rarer, the 2018 MBP turns on the App Store's own automatic app update
 
 Result: when upstream `homebrew-cask` ships a new `claude-code` cask version, the banner appears in every claude-code session until the home-server's daily update commits a new `flake.lock`, you pull that commit, and `just switch` (or the per-host auto-update daemon) installs the cask.
 
-Historical note: the cask used to be referenced as `claude-code@latest`, which tracked beta builds with version `"0.0.0"` and made livecheck unhelpful. Commit `f78ccbe` switched to the stable cask (`claude-code`), which carries a real semver — that's the fix the banner has been working against ever since.
+**The cask follows the stable channel, which lags the releases.** The `claude-code` cask's livecheck reads `https://downloads.claude.ai/claude-code-releases/stable`; `claude-code@latest` reads `…/latest`, which gets every release first. A release that is only on `latest`, such as one adding a new model, shows no banner until it reaches stable, since `formulae.brew.sh` advertises the stable version. A new model can still be used before then by its full ID: `claude --model <model-id>` worked on a binary older than the model's release; only the default and the picker wait for it. Staying on stable is a choice, not a constraint: `claude-code@latest` carries real versions too.
 
 **Resolution.**
 
