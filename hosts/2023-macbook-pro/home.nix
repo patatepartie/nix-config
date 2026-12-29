@@ -16,6 +16,10 @@ in
   # release notes.
   home.stateVersion = "23.05"; # Please read the comment before changing.
 
+  # AirPlay Receiver listens on TCP 5000, which a work app needs.
+  # macOS 27 reads the correctly spelled key; the older "AirplayRecieverEnabled" is ignored.
+  targets.darwin.currentHostDefaults."com.apple.controlcenter".AirplayReceiverEnabled = false;
+
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = [
