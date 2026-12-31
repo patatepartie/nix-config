@@ -548,6 +548,7 @@ If the symptom ever returns on v1.5.0 or later, the gate is no longer the explan
 **Verify against the running process, not `gc doctor`.** Its `dolt-version` check reports the installed CLI, so it shows the new version while the old server is still serving. Read the binary path with `lsof -a -p <pid> -d txt -Fn` (pids from `pgrep -fl "dolt sql-server|gc supervisor run"`, both outside the sandbox), and the supervisor's version from `/health`.
 
 **Seen** on MBP2023 on 2026-12-22, `dolt` only, after a beads upgrade; the stop and start fixed it.
+On 2026-12-31 with both lines, after gascity, Dolt and beads (1.5.1) upgraded in one run; the beads upgrade had left all three databases a schema behind and stopped every order, and the full procedure under "gascity city will not start after a bd upgrade" fixed it.
 
 ## gascity supervisor will not restart after a gascity upgrade
 
