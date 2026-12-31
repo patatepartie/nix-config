@@ -15,6 +15,7 @@ Read the relevant section below before answering or running commands. The repo's
 | removing a tap, `Untapping … Permission denied`              | `agents/instructions/troubleshooting.md` — root-owned tap dir; user runs `sudo rm -rf` |
 | gascity / `gc`                                              | "gascity" (below)                                                  |
 | gascity beads backup, `dolt push`, the JSONL archive, a Claude session gascity started | "gascity" (below) → "Beads and backup", "No order starts a Claude session" |
+| `gc doctor` warnings (`dolt-backup`, `events-log-size`), whether `gc doctor --fix` is safe | "gascity" (below) → "Beads and backup" and the paragraph after it — both warnings are expected |
 | gascity CPU usage, stale scheduled orders, `bd` version skew | `agents/instructions/troubleshooting.md` — fixed in gascity 1.5.0; onset is delayed |
 | Telegram "gascity … still runs an old version", a stale Dolt server or supervisor | `agents/instructions/troubleshooting.md` — `dolt:` line: `gc stop` + `gc start`; `gascity:` line: `bootout` + `bootstrap` |
 | gascity supervisor not restarting after an upgrade, "can run in the background" for `gc`, `OS_REASON_CODESIGNING` | `agents/instructions/troubleshooting.md` — `launchctl bootout` + `bootstrap`, not `kickstart` |
@@ -180,9 +181,12 @@ There is no other backup, by decision: `~/Tech/pata-city/patate/decisions/2026-1
 - **No Dolt remotes.** `cash22` and `pt` used to push to their rig's GitHub repo; the remotes were removed, and the `refs/dolt/data` left on GitHub are a frozen copy that nothing updates.
   Don't run `bd dolt push`.
 - **No local Dolt backup.** `mol-dog-backup` is disabled in `city.toml`, so `gc doctor` warns `rig:cash22:dolt-backup` and `rig:pata-track:dolt-backup`; that is expected, and its hint to register a backup is not to be followed.
+  `gc doctor --fix` is safe to run despite it: the check has no fix (`CanFix` is false in `internal/doctor/checks_dolt_backup.go`), because gascity treats registering a backup as the operator's call.
 - `export.auto` and `backup.enabled` are `false` in all three `.beads/config.yaml`.
 
 The city's decisions are recorded in `~/Tech/pata-city/patate/decisions/`; read them before re-enabling an order the city's `city.toml` disables.
+
+**`gc doctor`'s `events-log-size` warning needs no action.** It fires below the size at which gascity's built-in rotation (`[events.rotation]`, on by default) archives `.gc/events.jsonl` on its own, so the warning clears itself. Don't suggest truncating, moving or force-rotating the file: truncating breaks the event sequence numbering and a hand-moved archive is invisible to gascity's queries.
 
 ## Commit prefixes
 
